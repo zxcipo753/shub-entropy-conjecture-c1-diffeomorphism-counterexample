@@ -1,33 +1,39 @@
-# A C¹ diffeomorphism violating Shub's entropy conjecture
+# Diffeomorphisms of arbitrary finite smoothness violating Shub's entropy conjecture
 
 **Qian Peng and Peiwei Wu** · December 27, 2026
 
-The [paper](main.pdf) constructs an orientation-preserving C¹ diffeomorphism on a closed connected smooth manifold of dimension 65 + 8b for some finite integer b ≥ 24. With λ = (3 + √5)/2, the topological entropy is at most 7 log λ. The logarithm of the homological spectral radius is 8 log λ, already on the rank-256 integral group in degree 16 after extending scalars.
+The [paper](main.pdf) fixes one closed connected oriented smooth manifold and one smooth reference diffeomorphism. For every integer r ≥ 1 it constructs an orientation-preserving representative Fᵣ isotopic to the reference through Cʳ diffeomorphisms. Both Fᵣ and its inverse are Cʳ. The representative varies with r. The dimension is 65 + 8b for a single finite integer b ≥ 24. The construction does not specify b = 24.
 
-Eight copies of the matrix with rows (2, 1) and (1, 1) act by tensor product in degree 16. The clock forces at least one of the eight positions to be fixed on each ergodic component. Sections 5–7 explain how two waiting intervals permit an injective map to control a position even after arbitrarily long delays. Section 9 constructs the global inverse, and Section 10 computes the integral action.
+With λ = (3 + √5)/2, the topological entropy is exactly **7 log λ**. The logarithm of the homological spectral radius is **8 log λ**, already in degree 16. The rank-256 integral action there is the eighth tensor power of the matrix with rows (2, 1) and (1, 1). Each ergodic measure sees at least one fixed position. Seven independent positions realize the entropy lower bound.
 
-## Files and reproduction
+## Reading the proof
 
-- [main.tex](main.tex) contains the proof and bibliography.
-- [main.pdf](main.pdf) is the typeset paper.
-- [verify.py](verify.py) runs finite checks using only the Python standard library.
+- Sections 2–5 construct the two signed models and encode the motion of a predicted point with a fixed number of parameters.
+- Sections 6–8 compare two unbounded delays, control the mixed derivatives of the prediction and compute entropy on each trapping block.
+- Sections 9–10 put the forward and inverse blocks on the same smooth double and compute the integral homology action.
+- Section 11 proves that the exponential derivative growth rate in each direction is cr for a constant c independent of r. Yomdin's theorem requires at least r log λ / 16 for any Cʳ representative in this class with entropy at most 7 log λ. The construction matches the linear order. The optimal constant and the finite-class entropy infimum remain open. The smooth minimum is 8 log λ and is attained.
+- Section 12 gives exact integer and Hölder regularity by local conjugation. The convergence estimate alone does not decide whether the original Fᵣ is Cʳ⁺¹.
 
-Run the checks with Python 3.10 or later from this directory.
+The introduction discusses [Gogolev's December 4 workshop abstract](https://dynsys.s3.us-east-1.amazonaws.com/DW-2026-schedule.pdf#page=2). The abstract mentions a possible invertible modification in dimension 60 without specifying its regularity separately or giving a proof. No priority claim is made.
+
+## Reproduction
+
+The [source](main.tex) includes the bibliography. To rebuild with Tectonic, run `tectonic main.tex`. With the TeX bundle cached, `tectonic -C main.tex` builds offline.
+
+Run the [standalone checks](verify.py) with Python 3.10 or later, with assertions enabled.
 
 ```sh
 python3 -I -B verify.py
 ```
 
-The script takes no inputs and requires no network access. It exits with status zero and prints a final `PASS` line when all assertions hold. To rebuild the paper with Tectonic and a locally cached TeX bundle, run `tectonic -C main.tex`.
+The program uses only the standard library and needs no input files or network. A successful run ends with `PASS` and exits with status zero.
 
-## What the checks cover
-
-| Calculation | Scope |
+| Calculation | Finite checks |
 | --- | --- |
-| Integral action | Tensor powers 0 through 8, inverse products, characteristic polynomials from power traces, eigenvectors over the quadratic field, and the ranks predicted by duality |
-| Edge words | Signed enumeration through length 10, matrix bounds through 128, and the unsigned count through 2,048 |
-| Sampling | All 5,832 triples of phase cells, including endpoints, and an exact 50-step example for each sign |
-| Estimates | Coefficients of the delay and gain inequalities, selected series tails and exponents, scalar boundary jets, and triangular matrix examples |
-| Numerical illustrations | Scalar waiting times, a radial profile, projected branches through six steps, and the disk homotopy |
+| Integral action | Inverse products and characteristic polynomials from power traces for tensor powers 0 through 8, the full 256 × 256 inverse product, and the expected ranks |
+| Branches | Signed and unsigned word enumeration through length 10, count recurrence through 2,048, and 50 alternating edges for both signs |
+| Sampling and delays | All 5,832 triples of phase cells including endpoints, bilinear slacks, gain indexing and old-register bounds |
+| Derivatives | Taylor and labelled-partition calculations through total order eight in scalar and bivariate models, sample smoothing scales, half-ratio tails and row exponents at selected orders through 1,000 |
+| Inversion | Cutoff and derivative inequalities at sample parameters and 48 rational examples of recovering a base point for the register correction |
 
-The 257-dimensional shear matrices are test cases. The proof leaves the number of motion parameters unspecified and gives no example specifically in dimension 257. The simulations do not reconstruct an orbit on the closed manifold. The geometric construction, infinite-series estimates, global invertibility and entropy argument require the proofs in the paper.
+These arithmetic tests do not build the manifold, certify a uniform estimate over infinite histories, or compute topological entropy. The geometric, analytic and dynamical arguments are in the paper.
