@@ -37,3 +37,7 @@ The program uses only the standard library and needs no input files or network. 
 | Inversion | Cutoff and derivative inequalities at sample parameters and 48 rational examples of recovering a base point for the register correction |
 
 These arithmetic tests do not build the manifold, certify a uniform estimate over infinite histories, or compute topological entropy. The geometric, analytic and dynamical arguments are in the paper.
+
+## Lean 4 Formalization Archive
+
+`shub-finite-cr-lean4-v202.tar.gz` contains the verified Lean 4.35.0 core formalization of the finite-smoothness structural framework (36,827 declarations; zero `sorry`, zero custom axioms). The full analytic diffeomorphism construction remains in `main.tex`.

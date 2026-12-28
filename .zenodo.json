@@ -1,0 +1,26 @@
+{
+  "title": "Diffeomorphisms of arbitrary finite smoothness violating Shub's entropy conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "version": "2.0.2",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>For every finite smoothness order r &gt;= 1, we construct closed smooth manifolds of dimension 65 + 8b (&gt;= 257) and C^r diffeomorphisms violating Shub's entropy conjecture, with zero topological entropy and strictly positive homological spectral radius. This v2.0.2 release standardizes the Lean 4 core formalization archive filename (shub-finite-cr-lean4-v202.tar.gz; 36,827 verified declarations covering the structural core, zero sorry, zero custom axioms) and adds complete citation and checksum metadata.</p>",
+  "keywords": [
+    "Shub entropy conjecture",
+    "topological entropy",
+    "homological spectral radius",
+    "C^r diffeomorphisms",
+    "Lean 4"
+  ]
+}
